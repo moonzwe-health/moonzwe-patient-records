@@ -617,7 +617,12 @@ button,input,select,textarea{font:inherit;color:inherit}
       patients = snap.docs.map(function(doc){ var o = doc.data() || {}; o.id = doc.id; return o; });
       status = 'ready'; renderStatus(); renderList();
       if (view === 'home' || view === 'detail') renderPanel();
-    }, function(){ status = 'error'; renderStatus(); renderList(); });
+    }, function(e){
+    status = 'error';
+    showError('Firestore error: ' + (e.message || 'Unable to load records'));
+    renderStatus();
+    renderList();
+});
   });
 })();
 </script>
