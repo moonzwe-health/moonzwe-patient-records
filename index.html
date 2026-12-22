@@ -1,177 +1,19 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Moonzwe patient records</title>
-<meta name="claude:search" content="Patient records system for Moonzwe Rural Health Center. Clinic staff search for a patient by name, file number or village, read their previous visits and allergies, register new patients and record new visits. Clean clinical layout in teal. Also called an electronic medical record, patient register or clinic file system.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
-<style>
-:root{
-  --bg:#F4F8F7; --surface:#FFFFFF; --surface2:#E8F2F0; --fg:#12302E; --muted:#4A6361; --line:#D5E3E0;
-  --accent:#17615C; --accent-fg:#FFFFFF; --accent-soft:#D6ECE8;
-  --hdr:#0F2E2C; --hdr-fg:#FFFFFF; --hdr-muted:#B7D3CF;
-  --warn-bg:#FDF1DC; --warn-fg:#7A3E00; --danger:#A3261B; --ok:#1E7A4B;
-  --focus:#1B6B66; --field:#FFFFFF; --field-line:#A9C2BE;
-  --font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-head:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0C1A19; --surface:#132523; --surface2:#193230; --fg:#E6F1EF; --muted:#9DB8B4; --line:#27413E;
-    --accent:#5CC4B8; --accent-fg:#06201D; --accent-soft:#1F3F3B;
-    --hdr:#0A1514; --hdr-fg:#FFFFFF; --hdr-muted:#9DB8B4;
-    --warn-bg:#3A2A0E; --warn-fg:#F4C77A; --danger:#FF9186; --ok:#6FD39A;
-    --focus:#7FD6CB; --field:#0F1F1E; --field-line:#3C5C58;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0C1A19; --surface:#132523; --surface2:#193230; --fg:#E6F1EF; --muted:#9DB8B4; --line:#27413E;
-  --accent:#5CC4B8; --accent-fg:#06201D; --accent-soft:#1F3F3B;
-  --hdr:#0A1514; --hdr-fg:#FFFFFF; --hdr-muted:#9DB8B4;
-  --warn-bg:#3A2A0E; --warn-fg:#F4C77A; --danger:#FF9186; --ok:#6FD39A;
-  --focus:#7FD6CB; --field:#0F1F1E; --field-line:#3C5C58;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.5}
-h1,h2,h3,p{margin:0}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-/* header */
-.hdr{background:var(--hdr);color:var(--hdr-fg)}
-.hdr-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:16px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.org{font-family:var(--font-head);font-weight:700;font-size:20px;line-height:1.2}
-.sub{font-size:14px;color:var(--hdr-muted)}
-.hdr-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--hdr-muted)}
-.status{display:inline-flex;align-items:center;gap:8px}
-.status i{width:9px;height:9px;border-radius:50%;background:#E0A93B;display:inline-block}
-.status.ok i{background:#4CC38A}
-.status.bad i{background:#FF8F84}
-
-/* layout */
-.main{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;padding-block:28px 40px}
-.left{flex:1 1 340px;max-width:420px;min-width:0;display:flex;flex-direction:column;gap:14px}
-.right{flex:3 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px}
-@media (max-width:760px){.left{max-width:none}}
-
-.lbl{font-size:14px;font-weight:700;letter-spacing:.02em}
-.search{position:relative}
-.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.search input{width:100%;height:52px;padding:0 14px 0 44px;border:1.5px solid var(--field-line);border-radius:12px;background:var(--field);font-size:17px}
-.search input::placeholder{color:var(--muted);opacity:.85}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--field-line);background:transparent;font-weight:700;font-size:15px;cursor:pointer}
-.btn:hover{background:var(--surface2)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.btn.primary:hover{opacity:.9;background:var(--accent)}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-
-.list-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--muted);padding-top:6px}
-.list-head b{color:var(--fg);font-weight:700}
-.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.item{width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
-.item:hover{border-color:var(--accent)}
-.item[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--accent-soft)}
-.item .nm{font-weight:700;overflow-wrap:anywhere}
-.item .mt{font-size:14px;color:var(--muted)}
-.item .lv{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.none{padding:20px;border:1px dashed var(--field-line);border-radius:12px;color:var(--muted);font-size:15px}
-
-/* panel */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.pt-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
-.pt-name{font-family:var(--font-head);font-weight:700;font-size:30px;line-height:1.15;overflow-wrap:anywhere}
-.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:15px;color:var(--muted)}
-.facts b{color:var(--fg);font-weight:500}
-.warn{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--warn-bg);color:var(--warn-fg);font-size:15px}
-.warn strong{font-weight:700}
-.calm{margin-top:16px;font-size:14px;color:var(--muted)}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.sec-head h3{font-family:var(--font-head);font-size:22px;font-weight:700}
-.visits{display:flex;flex-direction:column;gap:14px;margin-top:6px}
-.visit{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-.v-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
-.v-date{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
-.tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;vertical-align:2px}
-.v-complaint{margin-top:2px;font-size:16px}
-.vitals{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{padding:6px 12px;border-radius:10px;background:var(--surface2);font-size:14px;font-variant-numeric:tabular-nums}
-.chip span{color:var(--muted);margin-right:6px}
-.dl{display:flex;flex-direction:column;gap:12px;margin-top:16px}
-.dl div .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.dl div .v{font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
-.v-foot{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-
-.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.stat{flex:1 1 160px;padding:16px;border-radius:12px;background:var(--surface2)}
-.stat .n{font-family:var(--font-head);font-weight:700;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat .t{font-size:14px;color:var(--muted)}
-.how{display:flex;flex-direction:column;gap:6px;margin-top:20px;color:var(--muted);font-size:15px}
-
-/* forms */
-.form{display:flex;flex-direction:column;gap:18px}
-.row{display:flex;flex-wrap:wrap;gap:16px}
-.fld{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:6px}
-.fld.wide{flex-basis:100%}
-.fld label{font-size:14px;font-weight:700}
-.fld .hint{font-size:13px;color:var(--muted)}
-.fld input,.fld select,.fld textarea{width:100%;padding:0 14px;min-height:46px;border:1.5px solid var(--field-line);border-radius:10px;background:var(--field)}
-.fld textarea{padding:10px 14px;min-height:84px;resize:vertical}
-.err{padding:10px 14px;border-radius:10px;background:var(--warn-bg);color:var(--warn-fg);font-size:15px}
-.err.bad{color:var(--danger)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.foot{padding-block:20px 28px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-</style>
-
-<header class="hdr">
-  <div class="wrap hdr-in">
-    <div class="brand">
-      <svg width="40" height="40" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#CDEBE5"/><path d="M18 10v16M10 18h16" stroke="#0F2E2C" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>
-      <div>
-        <div class="org">Moonzwe Rural Health Center</div>
-        <div class="sub">Patient records</div>
-      </div>
-    </div>
-    <div class="hdr-r">
-      <span id="today"></span>
-      <span class="status" id="status"><i></i><span id="statusText">Connecting to records</span></span>
-    </div>
-  </div>
-</header>
-
-<main class="wrap main">
-  <section class="left" aria-label="Find a patient">
-    <label class="lbl" for="q">Find a patient</label>
-    <div class="search">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Type a name, file number or village" autocomplete="off" spellcheck="false">
-    </div>
-    <div><button class="btn primary" id="newPatientBtn" type="button">Register new patient</button></div>
-    <div class="list-head" id="listHead"></div>
-    <ul class="list" id="list"></ul>
-  </section>
-  <section class="right" id="panel" aria-live="polite" tabindex="-1"></section>
-</main>
-
-<div class="wrap foot">Confidential patient information. For authorised Moonzwe Rural Health Center staff only.</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script>
 (function(){
   var db = null;
+  var auth = null;
   var patients = [];
-  var status = 'loading';           // loading | ready | unavailable | error
-  var view = 'home';                // home | detail | newPatient | newVisit
+  var staff = null;
+  var currentUser = null;
+  var status = 'loading';
+  var view = 'home';
   var selectedId = null;
   var query = '';
   var formError = '';
   var dupWarn = false;
   var saving = false;
+  var showArchived = false;
+  var patientListener = null;
 
   var $ = function(id){ return document.getElementById(id); };
 
@@ -180,532 +22,983 @@ button,input,select,textarea{font:inherit;color:inherit}
     var p = props || {};
     Object.keys(p).forEach(function(k){
       var v = p[k];
-      if (v === false || v == null) return;
-      if (k === 'class') e.className = v;
-      else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2), v);
-      else e.setAttribute(k, v === true ? '' : v);
+      if(v === false || v == null) return;
+      if(k === 'class') e.className = v;
+      else if(k.indexOf('on') === 0) e.addEventListener(k.slice(2),v);
+      else e.setAttribute(k,v === true ? '' : v);
     });
-    for (var i = 2; i < arguments.length; i++) {
-      var kids = [].concat(arguments[i]);
-      for (var j = 0; j < kids.length; j++) {
-        var c = kids[j];
-        if (c == null || c === false) continue;
+    for(var i=2;i<arguments.length;i++){
+      [].concat(arguments[i]).forEach(function(c){
+        if(c == null || c === false) return;
         e.append(c.nodeType ? c : document.createTextNode(String(c)));
-      }
+      });
     }
     return e;
   }
 
-  function pad(n){ return String(n).padStart(2, '0'); }
-  function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function pad(n){return String(n).padStart(2,'0');}
+  function todayISO(){
+    var d=new Date();
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  }
   function fmtDate(iso){
-    if (!iso || typeof iso !== 'string') return '';
-    var parts = iso.split('-').map(Number);
-    if (parts.length !== 3 || parts.some(isNaN)) return iso;
-    return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    if(!iso || typeof iso!=='string') return '';
+    var p=iso.split('-').map(Number);
+    if(p.length!==3 || p.some(isNaN)) return iso;
+    return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
   }
   function ageText(p){
-    if (p.dob) {
-      var q = String(p.dob).split('-').map(Number);
-      var n = new Date();
-      var months = (n.getFullYear() - q[0]) * 12 + (n.getMonth() + 1 - q[1]);
-      if (n.getDate() < q[2]) months--;
-      if (months < 0 || isNaN(months)) return '';
-      return months < 24 ? months + ' months' : Math.floor(months / 12) + ' years';
+    if(p.dob){
+      var q=String(p.dob).split('-').map(Number);
+      var n=new Date();
+      var months=(n.getFullYear()-q[0])*12+(n.getMonth()+1-q[1]);
+      if(n.getDate()<q[2]) months--;
+      if(months<0 || isNaN(months)) return '';
+      return months<24 ? months+' months' : Math.floor(months/12)+' years';
     }
-    if (p.ageYears !== undefined && p.ageYears !== '' && p.ageYears !== null) return p.ageYears + ' years';
+    if(p.ageYears!==undefined && p.ageYears!=='' && p.ageYears!==null)
+      return p.ageYears+' years';
     return '';
   }
   function visitsOf(p){
-    var v = Array.isArray(p.visits) ? p.visits.slice() : [];
-    v.sort(function(a, b){ return String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+    var v=Array.isArray(p.visits)?p.visits.slice():[];
+    v.sort(function(a,b){
+      return String(b.date||'').localeCompare(String(a.date||'')) ||
+        String(b.createdAt||'').localeCompare(String(a.createdAt||''));
+    });
     return v;
   }
-  function lastVisit(p){ var v = visitsOf(p); return v.length ? v[0] : null; }
-  function selected(){ return patients.find(function(p){ return p.id === selectedId; }) || null; }
+  function lastVisit(p){
+    var v=visitsOf(p);
+    return v.length?v[0]:null;
+  }
+  function selected(){
+    return patients.find(function(p){return p.id===selectedId;})||null;
+  }
+  function canEditPatient(){return staff && staff.role==='admin_clinical';}
+  function canEditVisit(){return staff && staff.role==='clinicians';}
+  function canArchive(){return staff && staff.role==='admin_clinical';}
 
-  function matches(p, q){
-    var hay = [p.name, p.fileNo, p.village].join(' ').toLowerCase();
-    return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(t){ return hay.indexOf(t) !== -1; });
+  function val(id){
+    var e=$(id);
+    return e?e.value.trim():'';
   }
 
-  /* ---------- header ---------- */
-  function renderStatus(){
-    var el = $('status');
-    el.className = 'status' + (status === 'ready' ? ' ok' : (status === 'loading' ? '' : ' bad'));
-    $('statusText').textContent = status === 'ready' ? 'Records connected'
-      : status === 'loading' ? 'Connecting to records'
-      : status === 'unavailable' ? 'Records unavailable in this view'
-      : 'Records connection lost';
-    $('newPatientBtn').disabled = status !== 'ready';
-  }
-
-  /* ---------- list ---------- */
-  function renderList(){
-    var ul = $('list');
-    var head = $('listHead');
-    ul.replaceChildren();
-    head.replaceChildren();
-    if (status !== 'ready') {
-      ul.append(h('li', null, h('div', { class: 'none' },
-        status === 'loading' ? 'Loading patient records.' :
-        'Sign in with an authorised staff account to access patient records.')));
-      return;
-    }
-    var q = query.trim();
-    var list;
-    if (q) {
-      list = patients.filter(function(p){ return matches(p, q); })
-        .sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); });
-      head.append(h('span', null, h('b', null, list.length), list.length === 1 ? ' match' : ' matches'));
-    } else {
-      list = patients.slice().sort(function(a, b){
-        var la = lastVisit(a), lb = lastVisit(b);
-        return String(lb ? lb.date : (b.createdAt || '')).localeCompare(String(la ? la.date : (a.createdAt || '')));
-      }).slice(0, 12);
-      head.append(h('span', null, patients.length ? 'Recently seen' : ''));
-    }
-    if (!list.length) {
-      ul.append(h('li', null, h('div', { class: 'none' },
-        q ? 'No patient matches "' + q + '". Check the spelling, try a shorter part of the name, or register this person as a new patient.'
-          : 'No patients registered yet. Use "Register new patient" to add the first one.')));
-      return;
-    }
-    list.forEach(function(p){
-      var lv = lastVisit(p);
-      var meta = [p.sex, ageText(p), p.village].filter(Boolean).join(' · ');
-      ul.append(h('li', null,
-        h('button', { class: 'item', type: 'button', 'aria-current': p.id === selectedId && view !== 'home' ? 'true' : false, onclick: function(){ openPatient(p.id); } },
-          h('span', null,
-            h('div', { class: 'nm' }, p.name || 'Unnamed'),
-            h('div', { class: 'mt' }, meta || 'No details recorded')),
-          h('span', { class: 'lv' }, lv ? 'Last visit' : 'No visits', h('br'), lv ? fmtDate(lv.date) : '')
-        )));
+  function matches(p,q){
+    var hay=[p.name,p.fileNo,p.village].join(' ').toLowerCase();
+    return q.toLowerCase().split(/\s+/).filter(Boolean).every(function(t){
+      return hay.indexOf(t)!==-1;
     });
   }
 
-  /* ---------- panel ---------- */
+  /* HEADER AND AUTHENTICATION */
+
+  function renderStatus(){
+    var el=$('status');
+    el.className='status'+(status==='ready'?' ok':status==='loading'?'':' bad');
+    $('statusText').textContent=
+      status==='ready'?'Records connected':
+      status==='loading'?'Connecting to records':
+      status==='unavailable'?'Records unavailable':
+      'Records connection lost';
+
+    $('newPatientBtn').disabled=status!=='ready';
+  }
+
+  function addHeaderButtons(){
+    var hdr=document.querySelector('.hdr-r');
+    if(!hdr) return;
+
+    if(!$('mrhc-archive-toggle')){
+      var b=h('button',{
+        id:'mrhc-archive-toggle',
+        class:'btn',
+        type:'button',
+        style:'color:white;border-color:#B7D3CF',
+        onclick:function(){
+          showArchived=!showArchived;
+          view='home';
+          selectedId=null;
+          renderList();
+          renderPanel();
+          $('mrhc-archive-toggle').textContent=
+            showArchived?'Show active patients':'Show archived patients';
+        }
+      },'Show archived patients');
+      hdr.append(b);
+    }
+
+    if(!$('mrhc-logout')){
+      hdr.append(h('button',{
+        id:'mrhc-logout',
+        class:'btn',
+        type:'button',
+        style:'color:white;border-color:#B7D3CF',
+        onclick:function(){
+          if(!confirm('Are you sure you want to log out?')) return;
+          auth.signOut().catch(function(e){alert(e.message);});
+        }
+      },'Log out'));
+    }
+  }
+
+  function setSignedIn(on){
+    loginBox.hidden=on;
+    document.querySelector('main').hidden=!on;
+    document.querySelector('.foot').hidden=!on;
+    if(on) addHeaderButtons();
+  }
+
+  function signOutCleanup(){
+    if(patientListener){
+      patientListener();
+      patientListener=null;
+    }
+    patients=[];
+    staff=null;
+    currentUser=null;
+    selectedId=null;
+    showArchived=false;
+    view='home';
+    status='unavailable';
+    renderStatus();
+    renderList();
+    renderPanel();
+    setSignedIn(false);
+  }
+
+  /* PATIENT LIST */
+
+  function renderList(){
+    var ul=$('list');
+    var head=$('listHead');
+    ul.replaceChildren();
+    head.replaceChildren();
+
+    if(status!=='ready'){
+      ul.append(h('li',null,h('div',{class:'none'},
+        status==='loading'?'Loading patient records.':
+        'Sign in with an authorised staff account to access patient records.')));
+      return;
+    }
+
+    var available=patients.filter(function(p){
+      return showArchived ? p.archived===true : p.archived!==true;
+    });
+
+    var q=query.trim();
+    var list;
+
+    if(q){
+      list=available.filter(function(p){return matches(p,q);})
+        .sort(function(a,b){return String(a.name).localeCompare(String(b.name));});
+      head.append(h('span',null,h('b',null,list.length),
+        list.length===1?' match':' matches'));
+    }else{
+      list=available.slice().sort(function(a,b){
+        var la=lastVisit(a),lb=lastVisit(b);
+        return String(lb?lb.date:(b.createdAt||''))
+          .localeCompare(String(la?la.date:(a.createdAt||'')));
+      }).slice(0,12);
+      head.append(h('span',null,showArchived?'Archived patients':
+        available.length?'Recently seen':''));
+    }
+
+    if(!list.length){
+      ul.append(h('li',null,h('div',{class:'none'},
+        showArchived?'No archived patients found.':
+        q?'No patient matches "'+q+'".':
+        'No patients registered yet.')));
+      return;
+    }
+
+    list.forEach(function(p){
+      var lv=lastVisit(p);
+      var meta=[p.sex,ageText(p),p.village].filter(Boolean).join(' · ');
+      ul.append(h('li',null,
+        h('button',{
+          class:'item',
+          type:'button',
+          'aria-current':p.id===selectedId?'true':false,
+          onclick:function(){openPatient(p.id);}
+        },
+          h('span',null,
+            h('div',{class:'nm'},p.name||'Unnamed'),
+            h('div',{class:'mt'},meta||'No details recorded')),
+          h('span',{class:'lv'},
+            p.archived?'Archived':lv?'Last visit':'No visits',
+            h('br'),lv?fmtDate(lv.date):'')
+        )
+      ));
+    });
+  }
+
+  /* MAIN PANEL */
+
   function renderPanel(){
-    var el = $('panel');
+    var el=$('panel');
     el.replaceChildren();
-    if (view === 'newPatient') return el.append(patientForm());
-    var p = selected();
-    if (view === 'newVisit' && p) return el.append(visitForm(p));
-    if (view === 'detail' && p) return el.append.apply(el, patientDetail(p));
+
+    if(view==='newPatient') return el.append(patientForm());
+    if(view==='editPatient'){
+      var ep=selected();
+      if(ep) return el.append(patientForm(ep));
+    }
+    var p=selected();
+    if(view==='newVisit' && p) return el.append(visitForm(p));
+    if(view==='editVisit' && p) return el.append(visitForm(p,editingVisit));
+    if(view==='detail' && p) return el.append.apply(el,patientDetail(p));
     el.append(homeCard());
   }
 
+  var editingVisit=null;
+
   function homeCard(){
-    var today = todayISO();
-    var visitsToday = patients.reduce(function(n, p){
-      return n + visitsOf(p).filter(function(v){ return v.date === today; }).length;
-    }, 0);
-    return h('div', { class: 'card' },
-      h('div', { class: 'eyebrow' }, 'Patient lookup'),
-      h('h2', { class: 'pt-name', style: 'margin-top:6px' }, 'Search a name to open a patient file'),
-      h('p', { style: 'margin-top:10px;color:var(--muted);max-width:60ch' }, 'Each file shows the patient\'s details, any allergies, and every earlier visit with its findings, diagnosis and treatment.'),
-      h('div', { class: 'stats' },
-        h('div', { class: 'stat' }, h('div', { class: 'n' }, status === 'ready' ? patients.length : '–'), h('div', { class: 't' }, 'Patients on file')),
-        h('div', { class: 'stat' }, h('div', { class: 'n' }, status === 'ready' ? visitsToday : '–'), h('div', { class: 't' }, 'Visits recorded today'))
-      ),
-      h('div', { class: 'how' },
-        h('span', null, 'New to the center? Register the patient first, then record the visit.'),
-        h('span', null, 'Returning patient? Search, open the file, and add today\'s visit to the history.')
-      )
+    var today=todayISO();
+    var active=patients.filter(function(p){return !p.archived;});
+    var visitsToday=active.reduce(function(n,p){
+      return n+visitsOf(p).filter(function(v){return v.date===today;}).length;
+    },0);
+
+    return h('div',{class:'card'},
+      h('div',{class:'eyebrow'},'Patient lookup'),
+      h('h2',{class:'pt-name',style:'margin-top:6px'},
+        'Search a name to open a patient file'),
+      h('p',{style:'margin-top:10px;color:var(--muted);max-width:60ch'},
+        'Each file shows patient details, allergies and previous visits.'),
+      h('div',{class:'stats'},
+        h('div',{class:'stat'},
+          h('div',{class:'n'},active.length),
+          h('div',{class:'t'},'Active patients')),
+        h('div',{class:'stat'},
+          h('div',{class:'n'},visitsToday),
+          h('div',{class:'t'},'Visits recorded today'))),
+      h('div',{class:'how'},
+        'New patient? Register the patient first, then record the visit.',
+        'Returning patient? Search and open the existing file.')
     );
   }
 
   function patientDetail(p){
-    var meta = [
-      p.sex ? ['Sex', p.sex] : null,
-      ageText(p) ? ['Age', ageText(p)] : null,
-      p.dob ? ['Born', fmtDate(p.dob)] : null,
-      p.village ? ['Village', p.village] : null,
-      p.phone ? ['Phone', p.phone] : null,
-      p.guardian ? ['Next of kin', p.guardian] : null,
-      p.fileNo ? ['File no.', p.fileNo] : null
+    var meta=[
+      p.sex?['Sex',p.sex]:null,
+      ageText(p)?['Age',ageText(p)]:null,
+      p.dob?['Born',fmtDate(p.dob)]:null,
+      p.village?['Village',p.village]:null,
+      p.phone?['Phone',p.phone]:null,
+      p.guardian?['Next of kin',p.guardian]:null,
+      p.fileNo?['File no.',p.fileNo]:null
     ].filter(Boolean);
-    var vs = visitsOf(p);
 
-    var top = h('div', { class: 'card' },
-      h('div', { class: 'pt-head' },
-        h('div', { style: 'min-width:0' },
-          h('div', { class: 'eyebrow' }, 'Patient file'),
-          h('h2', { class: 'pt-name' }, p.name || 'Unnamed')),
-        h('button', { class: 'btn primary', type: 'button', onclick: function(){ view = 'newVisit'; formError = ''; renderPanel(); focusPanel(); } }, 'Record new visit')
-      ),
-      h('div', { class: 'facts' }, meta.map(function(m){ return h('span', null, m[0] + ': ', h('b', null, m[1])); })),
-      p.allergies && p.allergies.trim()
-        ? h('div', { class: 'warn', role: 'note' },
-            h('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
-              h('path', { d: 'M12 3l10 18H2L12 3z' }), h('path', { d: 'M12 10v5M12 18h.01' })),
-            h('span', null, h('strong', null, 'Allergies: '), p.allergies))
-        : h('div', { class: 'calm' }, 'No allergies recorded.')
+    var vs=visitsOf(p);
+
+    var buttons=[
+      !p.archived?h('button',{
+        class:'btn primary',
+        type:'button',
+        onclick:function(){
+          view='newVisit';formError='';renderPanel();focusPanel();
+        }
+      },'Record new visit'):null,
+
+      canEditPatient()?h('button',{
+        class:'btn',
+        type:'button',
+        onclick:function(){
+          view='editPatient';formError='';renderPanel();focusPanel();
+        }
+      },'Edit patient details'):null,
+
+      canArchive()&&!p.archived?h('button',{
+        class:'btn',
+        type:'button',
+        style:'color:var(--danger)',
+        onclick:function(){archivePatient(p);}
+      },'Archive patient'):null,
+
+      canArchive()&&p.archived?h('button',{
+        class:'btn primary',
+        type:'button',
+        onclick:function(){restorePatient(p);}
+      },'Restore patient'):null
+    ].filter(Boolean);
+
+    var top=h('div',{class:'card'},
+      h('div',{class:'pt-head'},
+        h('div',{style:'min-width:0'},
+          h('div',{class:'eyebrow'},p.archived?'Archived patient file':'Patient file'),
+          h('h2',{class:'pt-name'},p.name||'Unnamed')),
+        h('div',{class:'actions'},buttons)),
+      h('div',{class:'facts'},
+        meta.map(function(m){
+          return h('span',null,m[0]+': ',h('b',null,m[1]));
+        })),
+      p.allergies&&p.allergies.trim()
+        ?h('div',{class:'warn'},
+          h('strong',null,'Allergies: '),p.allergies)
+        :h('div',{class:'calm'},'No allergies recorded.')
     );
 
-    var hist = h('div', { class: 'sec-head' },
-      h('h3', null, 'Visit history'),
-      h('span', { style: 'font-size:14px;color:var(--muted)' }, vs.length + (vs.length === 1 ? ' visit' : ' visits')));
+    var hist=h('div',{class:'sec-head'},
+      h('h3',null,'Visit history'),
+      h('span',{style:'font-size:14px;color:var(--muted)'},
+        vs.length+(vs.length===1?' visit':' visits')));
 
-    var body;
-    if (!vs.length) {
-      body = h('div', { class: 'none' }, 'No visits recorded yet. Use "Record new visit" to add the first one.');
-    } else {
-      body = h('div', { class: 'visits' }, vs.map(function(v, i){ return visitCard(v, i === 0); }));
+    var body=!vs.length
+      ?h('div',{class:'none'},'No visits recorded yet.')
+      :h('div',{class:'visits'},vs.map(function(v,i){
+          return visitCard(v,i===0,p);
+        }));
+
+    return [top,hist,body];
+  }
+
+  function chip(label,value,unit){
+    if(value===undefined||value===null||String(value).trim()==='') return null;
+    return h('div',{class:'chip'},h('span',null,label),value+(unit||''));
+  }
+
+  function dlItem(k,v){
+    if(!v||!String(v).trim()) return null;
+    return h('div',null,
+      h('div',{class:'k'},k),
+      h('div',{class:'v'},v));
+  }
+
+  function visitCard(v,latest,p){
+    var chips=[
+      chip('Temp',v.temp,' °C'),
+      chip('BP',v.bp),
+      chip('Pulse',v.pulse,' /min'),
+      chip('Weight',v.weight,' kg')
+    ].filter(Boolean);
+
+    var foot=[
+      v.seenBy?h('span',null,'Seen by '+v.seenBy):null,
+      v.followUp?h('span',null,'Follow-up: '+fmtDate(v.followUp)):null
+    ].filter(Boolean);
+
+    var controls=[];
+
+    if(canEditVisit()&&!p.archived){
+      controls.push(h('button',{
+        class:'btn',
+        type:'button',
+        onclick:function(){
+          editingVisit=v;
+          view='editVisit';
+          formError='';
+          renderPanel();
+          focusPanel();
+        }
+      },'Edit visit'));
     }
-    return [top, hist, body];
-  }
 
-  function chip(label, value, unit){
-    if (value === undefined || value === null || String(value).trim() === '') return null;
-    return h('div', { class: 'chip' }, h('span', null, label), value + (unit || ''));
-  }
-  function dlItem(k, v){
-    if (!v || !String(v).trim()) return null;
-    return h('div', null, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v));
-  }
-
-  function visitCard(v, latest){
-    var chips = [chip('Temp', v.temp, ' °C'), chip('BP', v.bp), chip('Pulse', v.pulse, ' /min'), chip('Weight', v.weight, ' kg')].filter(Boolean);
-    var foot = [v.seenBy ? h('span', null, 'Seen by ' + v.seenBy) : null,
-                v.followUp ? h('span', null, 'Follow-up: ' + fmtDate(v.followUp)) : null].filter(Boolean);
-    return h('article', { class: 'visit' },
-      h('div', { class: 'v-top' },
-        h('div', { class: 'v-date' }, fmtDate(v.date), latest ? h('span', { class: 'tag' }, 'Latest') : null)),
-      h('p', { class: 'v-complaint' }, v.complaint || ''),
-      chips.length ? h('div', { class: 'vitals' }, chips) : null,
-      h('div', { class: 'dl' }, [dlItem('Diagnosis', v.diagnosis), dlItem('Treatment and medication', v.treatment), dlItem('Notes', v.notes)].filter(Boolean)),
-      foot.length ? h('div', { class: 'v-foot' }, foot) : null
+    return h('article',{class:'visit'},
+      h('div',{class:'v-top'},
+        h('div',{class:'v-date'},
+          fmtDate(v.date),
+          latest?h('span',{class:'tag'},'Latest'):null),
+        h('div',{class:'actions'},controls)),
+      h('p',{class:'v-complaint'},v.complaint||''),
+      chips.length?h('div',{class:'vitals'},chips):null,
+      h('div',{class:'dl'},
+        [dlItem('Diagnosis',v.diagnosis),
+         dlItem('Treatment and medication',v.treatment),
+         dlItem('Notes',v.notes)].filter(Boolean)),
+      foot.length?h('div',{class:'v-foot'},foot):null
     );
   }
 
-  /* ---------- forms ---------- */
-  function fld(id, label, input, hint, wide){
-    return h('div', { class: 'fld' + (wide ? ' wide' : '') },
-      h('label', { for: id }, label), input, hint ? h('span', { class: 'hint' }, hint) : null);
-  }
-  function val(id){ var e = $(id); return e ? e.value.trim() : ''; }
+  /* FORMS */
 
-  function patientForm(){
-    var nextNo = 'MRHC-' + String(patients.length + 1).padStart(4, '0');
-    var err = h('div', { id: 'formErr', role: 'alert' });
-    if (formError) err.append(h('div', { class: 'err' }, formError));
-    var dupBtn = dupWarn ? h('button', { class: 'btn', type: 'button', onclick: function(){ savePatient(true); } }, 'Save anyway') : null;
-    return h('form', { class: 'card form', novalidate: true, onsubmit: function(e){ e.preventDefault(); savePatient(false); } },
-      h('div', null, h('div', { class: 'eyebrow' }, 'New patient'), h('h2', { class: 'pt-name', style: 'margin-top:6px' }, 'Register a patient')),
-      h('div', { class: 'row' },
-        fld('p-name', 'Full name', h('input', { id: 'p-name', type: 'text', autocomplete: 'off', required: true }), null, true)),
-      h('div', { class: 'row' },
-        fld('p-sex', 'Sex', h('select', { id: 'p-sex' }, h('option', { value: '' }, 'Select'), h('option', null, 'Female'), h('option', null, 'Male'))),
-        fld('p-dob', 'Date of birth', h('input', { id: 'p-dob', type: 'date', max: todayISO() })),
-        fld('p-age', 'Age in years', h('input', { id: 'p-age', type: 'number', min: 0, max: 120, inputmode: 'numeric' }), 'Use this when the date of birth is not known.')),
-      h('div', { class: 'row' },
-        fld('p-village', 'Village or area', h('input', { id: 'p-village', type: 'text', autocomplete: 'off' })),
-        fld('p-phone', 'Phone number', h('input', { id: 'p-phone', type: 'tel', autocomplete: 'off' }))),
-      h('div', { class: 'row' },
-        fld('p-kin', 'Next of kin or guardian', h('input', { id: 'p-kin', type: 'text', autocomplete: 'off' })),
-        fld('p-file', 'File number', h('input', { id: 'p-file', type: 'text', value: nextNo, autocomplete: 'off' }))),
-      h('div', { class: 'row' },
-        fld('p-allergy', 'Known allergies', h('input', { id: 'p-allergy', type: 'text', autocomplete: 'off' }), 'For example, penicillin. Leave empty if none are known.', true)),
+  function fld(id,label,input,hint,wide){
+    return h('div',{class:'fld'+(wide?' wide':'')},
+      h('label',{for:id},label),
+      input,
+      hint?h('span',{class:'hint'},hint):null);
+  }
+
+  function patientForm(existing){
+    var editing=!!existing;
+    var nextNo=existing?existing.fileNo:
+      'MRHC-'+String(patients.length+1).padStart(4,'0');
+
+    var err=h('div',{id:'formErr',role:'alert'});
+    if(formError) err.append(h('div',{class:'err'},formError));
+
+    function input(id,type,value,extra){
+      return h('input',Object.assign({
+        id:id,type:type,value:value||'',autocomplete:'off'
+      },extra||{}));
+    }
+
+    return h('form',{
+      class:'card form',
+      novalidate:true,
+      onsubmit:function(e){
+        e.preventDefault();
+        editing?updatePatient(existing.id):savePatient(false);
+      }
+    },
+      h('div',null,
+        h('div',{class:'eyebrow'},editing?'Edit patient':'New patient'),
+        h('h2',{class:'pt-name',style:'margin-top:6px'},
+          editing?'Update patient details':'Register a patient')),
+      h('div',{class:'row'},
+        fld('p-name','Full name',
+          input('p-name','text',existing&&existing.name,{required:true}),null,true)),
+      h('div',{class:'row'},
+        fld('p-sex','Sex',
+          h('select',{id:'p-sex'},
+            h('option',{value:''},'Select'),
+            h('option',{value:'Female',selected:existing&&existing.sex==='Female'},'Female'),
+            h('option',{value:'Male',selected:existing&&existing.sex==='Male'},'Male'))),
+        fld('p-dob','Date of birth',
+          input('p-dob','date',existing&&existing.dob,{max:todayISO()})),
+        fld('p-age','Age in years',
+          input('p-age','number',existing&&existing.ageYears,{min:0,max:120,inputmode:'numeric'}),
+          'Use this when date of birth is not known.')),
+      h('div',{class:'row'},
+        fld('p-village','Village or area',input('p-village','text',existing&&existing.village)),
+        fld('p-phone','Phone number',input('p-phone','tel',existing&&existing.phone))),
+      h('div',{class:'row'},
+        fld('p-kin','Next of kin or guardian',input('p-kin','text',existing&&existing.guardian)),
+        fld('p-file','File number',input('p-file','text',nextNo))),
+      h('div',{class:'row'},
+        fld('p-allergy','Known allergies',
+          input('p-allergy','text',existing&&existing.allergies),
+          'Leave empty if none are known.',true)),
       err,
-      h('div', { class: 'actions' },
-        h('button', { class: 'btn primary', type: 'submit', disabled: saving }, saving ? 'Saving' : 'Save patient'),
-        dupBtn,
-        h('button', { class: 'btn', type: 'button', onclick: cancelForm }, 'Cancel'))
+      h('div',{class:'actions'},
+        h('button',{class:'btn primary',type:'submit',disabled:saving},
+          saving?'Saving':editing?'Update patient':'Save patient'),
+        h('button',{class:'btn',type:'button',onclick:cancelForm},'Cancel'))
     );
   }
 
-  function visitForm(p){
-    var lastSeenBy = '';
-    try { lastSeenBy = localStorage.getItem('mrhc-seenBy') || ''; } catch (e) {}
-    var err = h('div', { id: 'formErr', role: 'alert' });
-    if (formError) err.append(h('div', { class: 'err' }, formError));
-    return h('form', { class: 'card form', novalidate: true, onsubmit: function(e){ e.preventDefault(); saveVisit(p.id); } },
-      h('div', null, h('div', { class: 'eyebrow' }, 'New visit'), h('h2', { class: 'pt-name', style: 'margin-top:6px' }, p.name)),
-      h('div', { class: 'row' },
-        fld('v-date', 'Date of visit', h('input', { id: 'v-date', type: 'date', value: todayISO(), max: todayISO(), required: true })),
-        fld('v-seen', 'Seen by', h('input', { id: 'v-seen', type: 'text', value: lastSeenBy, autocomplete: 'off' }), 'Name and role of the clinician.')),
-      h('div', { class: 'row' },
-        fld('v-complaint', 'Reason for visit and complaints', h('input', { id: 'v-complaint', type: 'text', autocomplete: 'off', required: true }), null, true)),
-      h('div', { class: 'row' },
-        fld('v-temp', 'Temperature (°C)', h('input', { id: 'v-temp', type: 'number', step: '0.1', min: 25, max: 45, inputmode: 'decimal' })),
-        fld('v-bp', 'Blood pressure', h('input', { id: 'v-bp', type: 'text', placeholder: '120/80', autocomplete: 'off' })),
-        fld('v-pulse', 'Pulse (per minute)', h('input', { id: 'v-pulse', type: 'number', min: 20, max: 250, inputmode: 'numeric' })),
-        fld('v-weight', 'Weight (kg)', h('input', { id: 'v-weight', type: 'number', step: '0.1', min: 0, max: 400, inputmode: 'decimal' }))),
-      h('div', { class: 'row' },
-        fld('v-diag', 'Diagnosis', h('input', { id: 'v-diag', type: 'text', autocomplete: 'off' }), null, true)),
-      h('div', { class: 'row' },
-        fld('v-treat', 'Treatment and medication given', h('textarea', { id: 'v-treat' }), null, true),
-        fld('v-notes', 'Notes', h('textarea', { id: 'v-notes' }), null, true)),
-      h('div', { class: 'row' },
-        fld('v-follow', 'Follow-up date', h('input', { id: 'v-follow', type: 'date' }))),
+  function visitForm(p,existing){
+    var editing=!!existing;
+    var lastSeenBy='';
+    try{lastSeenBy=localStorage.getItem('mrhc-seenBy')||'';}catch(e){}
+
+    var err=h('div',{id:'formErr',role:'alert'});
+    if(formError) err.append(h('div',{class:'err'},formError));
+
+    function vi(id,type,value,extra){
+      return h('input',Object.assign({
+        id:id,type:type,value:value||'',autocomplete:'off'
+      },extra||{}));
+    }
+
+    return h('form',{
+      class:'card form',
+      novalidate:true,
+      onsubmit:function(e){
+        e.preventDefault();
+        editing?updateVisit(p.id,existing.id):saveVisit(p.id);
+      }
+    },
+      h('div',null,
+        h('div',{class:'eyebrow'},editing?'Edit previous visit':'New visit'),
+        h('h2',{class:'pt-name',style:'margin-top:6px'},p.name)),
+      h('div',{class:'row'},
+        fld('v-date','Date of visit',
+          vi('v-date','date',editing?existing.date:todayISO(),
+            {max:todayISO(),required:true})),
+        fld('v-seen','Seen by',
+          vi('v-seen','text',editing?existing.seenBy:lastSeenBy),
+          'Name and role of the clinician.')),
+      h('div',{class:'row'},
+        fld('v-complaint','Reason for visit and complaints',
+          vi('v-complaint','text',existing&&existing.complaint,{required:true}),null,true)),
+      h('div',{class:'row'},
+        fld('v-temp','Temperature (°C)',
+          vi('v-temp','number',existing&&existing.temp,{step:'0.1',min:25,max:45})),
+        fld('v-bp','Blood pressure',
+          vi('v-bp','text',existing&&existing.bp,{placeholder:'120/80'})),
+        fld('v-pulse','Pulse (per minute)',
+          vi('v-pulse','number',existing&&existing.pulse,{min:20,max:250})),
+        fld('v-weight','Weight (kg)',
+          vi('v-weight','number',existing&&existing.weight,{step:'0.1',min:0,max:400}))),
+      h('div',{class:'row'},
+        fld('v-diag','Diagnosis',
+          vi('v-diag','text',existing&&existing.diagnosis),null,true)),
+      h('div',{class:'row'},
+        fld('v-treat','Treatment and medication given',
+          h('textarea',{id:'v-treat'},existing&&existing.treatment||''),null,true),
+        fld('v-notes','Notes',
+          h('textarea',{id:'v-notes'},existing&&existing.notes||''),null,true)),
+      h('div',{class:'row'},
+        fld('v-follow','Follow-up date',
+          vi('v-follow','date',existing&&existing.followUp))),
       err,
-      h('div', { class: 'actions' },
-        h('button', { class: 'btn primary', type: 'submit', disabled: saving }, saving ? 'Saving' : 'Save visit'),
-        h('button', { class: 'btn', type: 'button', onclick: cancelForm }, 'Cancel'))
+      h('div',{class:'actions'},
+        h('button',{class:'btn primary',type:'submit',disabled:saving},
+          saving?'Saving':editing?'Update visit':'Save visit'),
+        h('button',{class:'btn',type:'button',onclick:cancelForm},'Cancel'))
     );
   }
 
   function showError(msg){
-    formError = msg;
-    var box = $('formErr');
-    if (box) { box.replaceChildren(h('div', { class: 'err' }, msg)); }
-  }
-  function storeMessage(e){
-    var code = e && e.code;
-    if (code === 'quota_exceeded') return 'The records store is full. Ask the person who manages this page to free space, then save again.';
-    if (code === 'revoked') return 'Your access to these records has changed. Reload the page.';
-    return 'The record could not be saved. Check the connection and try again. Nothing you typed has been lost.';
+    formError=msg;
+    var box=$('formErr');
+    if(box) box.replaceChildren(h('div',{class:'err'},msg));
   }
 
+  function storeMessage(e){
+    if(e&&e.code==='permission-denied')
+      return 'You do not have permission to perform this action. Contact the system administrator.';
+    if(e&&e.code==='quota-exceeded')
+      return 'The records store is full. Contact the system administrator.';
+    return 'The record could not be saved. Check the connection and try again.';
+  }
+
+  /* PATIENT REGISTRATION */
+
   function savePatient(force){
-    if (saving || !db) return;
-    var name = val('p-name');
-    if (!name) { dupWarn = false; return showError('Enter the patient\'s full name.'); }
-    var dob = val('p-dob');
-    if (!force) {
-      var dup = patients.find(function(p){
-        return String(p.name || '').toLowerCase() === name.toLowerCase() && (!dob || !p.dob || p.dob === dob);
+    if(saving||!db||!canEditPatient()) return;
+
+    var name=val('p-name');
+    if(!name) return showError('Enter the patient full name.');
+
+    var dob=val('p-dob');
+
+    if(!force){
+      var dup=patients.find(function(p){
+        return !p.archived &&
+          String(p.name||'').toLowerCase()===name.toLowerCase() &&
+          (!dob||!p.dob||p.dob===dob);
       });
-      if (dup) {
-        dupWarn = true;
-        formError = '';
-        // keep what was typed: only add the warning and the extra button
-        var box = $('formErr');
-        box.replaceChildren(h('div', { class: 'err' }, 'A patient named ' + dup.name + (dup.village ? ' from ' + dup.village : '') + ' is already on file. Open that file instead, or save this as a separate patient.',
-          ' ', h('button', { class: 'btn', type: 'button', style: 'min-height:36px;margin-left:6px', onclick: function(){ dupWarn = false; openPatient(dup.id); } }, 'Open existing file')));
-        if (!document.getElementById('saveAnyway')) {
-          var act = box.parentNode.querySelector('.actions');
-          act.insertBefore(h('button', { class: 'btn', id: 'saveAnyway', type: 'button', onclick: function(){ savePatient(true); } }, 'Save anyway'), act.children[1]);
-        }
+      if(dup){
+        showError('A patient with this name is already registered. Open the existing patient file before registering another.');
         return;
       }
     }
-    var age = val('p-age');
-    var doc = {
-      name: name,
-      sex: val('p-sex'),
-      dob: dob,
-      ageYears: age === '' ? '' : Number(age),
-      village: val('p-village'),
-      phone: val('p-phone'),
-      guardian: val('p-kin'),
-      fileNo: val('p-file'),
-      allergies: val('p-allergy'),
-      visits: [],
-      createdAt: new Date().toISOString()
+
+    var age=val('p-age');
+    var doc={
+      name:name,
+      sex:val('p-sex'),
+      dob:dob,
+      ageYears:age===''?'':Number(age),
+      village:val('p-village'),
+      phone:val('p-phone'),
+      guardian:val('p-kin'),
+      fileNo:val('p-file'),
+      allergies:val('p-allergy'),
+      visits:[],
+      archived:false,
+      createdAt:new Date().toISOString()
     };
-    saving = true;
+
+    saving=true;
     db.collection('patients').add(doc).then(function(ref){
-      saving = false; dupWarn = false; formError = '';
-      selectedId = ref.id; view = 'detail';
-      query = ''; $('q').value = '';
-      renderList(); renderPanel(); focusPanel();
+      saving=false;
+      selectedId=ref.id;
+      view='detail';
+      query='';
+      $('q').value='';
+      renderList();
+      renderPanel();
+      focusPanel();
     }).catch(function(e){
-      saving = false;
+      saving=false;
       showError(storeMessage(e));
     });
   }
 
-  function saveVisit(id){
-    if (saving || !db) return;
-    var p = patients.find(function(x){ return x.id === id; });
-    if (!p) return showError('This patient file is no longer available.');
-    var date = val('v-date'), complaint = val('v-complaint');
-    if (!date) return showError('Enter the date of the visit.');
-    if (!complaint) return showError('Enter the reason for the visit.');
-    var visit = {
-      id: 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      date: date,
-      complaint: complaint,
-      temp: val('v-temp'),
-      bp: val('v-bp'),
-      pulse: val('v-pulse'),
-      weight: val('v-weight'),
-      diagnosis: val('v-diag'),
-      treatment: val('v-treat'),
-      notes: val('v-notes'),
-      followUp: val('v-follow'),
-      seenBy: val('v-seen'),
-      createdAt: new Date().toISOString()
+  /* EDIT PATIENT DETAILS */
+
+  function updatePatient(id){
+    if(saving||!db||!canEditPatient()) return;
+
+    var name=val('p-name');
+    if(!name) return showError('Enter the patient full name.');
+
+    var dob=val('p-dob');
+    var duplicate=patients.find(function(p){
+      return p.id!==id&&!p.archived&&
+        String(p.name||'').toLowerCase()===name.toLowerCase()&&
+        (!dob||!p.dob||p.dob===dob);
+    });
+
+    if(duplicate)
+      return showError('Another patient with this name already exists. Check the patient file before saving.');
+
+    var age=val('p-age');
+
+    var changes={
+      name:name,
+      sex:val('p-sex'),
+      dob:dob,
+      ageYears:age===''?'':Number(age),
+      village:val('p-village'),
+      phone:val('p-phone'),
+      guardian:val('p-kin'),
+      fileNo:val('p-file'),
+      allergies:val('p-allergy'),
+      updatedAt:new Date().toISOString(),
+      updatedBy:currentUser.uid
     };
-    var visits = (Array.isArray(p.visits) ? p.visits : []).concat([visit]);
-    saving = true;
-    db.doc('patients/' + id).update({ visits: visits }).then(function(){
-      saving = false; formError = '';
-      try { localStorage.setItem('mrhc-seenBy', visit.seenBy); } catch (e) {}
-      view = 'detail';
-      renderList(); renderPanel(); focusPanel();
+
+    saving=true;
+    db.doc('patients/'+id).update(changes).then(function(){
+      saving=false;
+      formError='';
+      view='detail';
+      renderList();
+      renderPanel();
     }).catch(function(e){
-      saving = false;
+      saving=false;
       showError(storeMessage(e));
+    });
+  }
+
+  /* NEW VISIT */
+
+  function saveVisit(id){
+    if(saving||!db) return;
+
+    var p=patients.find(function(x){return x.id===id;});
+    if(!p||p.archived) return showError('This patient file is unavailable.');
+
+    var date=val('v-date');
+    var complaint=val('v-complaint');
+
+    if(!date) return showError('Enter the date of the visit.');
+    if(!complaint) return showError('Enter the reason for the visit.');
+
+    var visit={
+      id:'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+      date:date,
+      complaint:complaint,
+      temp:val('v-temp'),
+      bp:val('v-bp'),
+      pulse:val('v-pulse'),
+      weight:val('v-weight'),
+      diagnosis:val('v-diag'),
+      treatment:val('v-treat'),
+      notes:val('v-notes'),
+      followUp:val('v-follow'),
+      seenBy:val('v-seen'),
+      createdAt:new Date().toISOString()
+    };
+
+    var visits=(Array.isArray(p.visits)?p.visits:[]).concat([visit]);
+
+    saving=true;
+    db.doc('patients/'+id).update({visits:visits}).then(function(){
+      saving=false;
+      try{localStorage.setItem('mrhc-seenBy',visit.seenBy);}catch(e){}
+      view='detail';
+      renderList();
+      renderPanel();
+      focusPanel();
+    }).catch(function(e){
+      saving=false;
+      showError(storeMessage(e));
+    });
+  }
+
+  /* EDIT PREVIOUS VISIT */
+
+  function updateVisit(patientId,visitId){
+    if(saving||!db||!canEditVisit()) return;
+
+    var p=patients.find(function(x){return x.id===patientId;});
+    if(!p||p.archived) return showError('This patient file is unavailable.');
+
+    var date=val('v-date');
+    var complaint=val('v-complaint');
+
+    if(!date) return showError('Enter the date of the visit.');
+    if(!complaint) return showError('Enter the reason for the visit.');
+
+    var visits=visitsOf(p);
+    var index=visits.findIndex(function(v){return v.id===visitId;});
+
+    if(index===-1) return showError('The visit could not be found.');
+
+    var old=visits[index];
+
+    visits[index]=Object.assign({},old,{
+      date:date,
+      complaint:complaint,
+      temp:val('v-temp'),
+      bp:val('v-bp'),
+      pulse:val('v-pulse'),
+      weight:val('v-weight'),
+      diagnosis:val('v-diag'),
+      treatment:val('v-treat'),
+      notes:val('v-notes'),
+      followUp:val('v-follow'),
+      seenBy:val('v-seen'),
+      updatedAt:new Date().toISOString(),
+      updatedBy:currentUser.uid
+    });
+
+    saving=true;
+    db.doc('patients/'+patientId).update({visits:visits}).then(function(){
+      saving=false;
+      editingVisit=null;
+      view='detail';
+      renderList();
+      renderPanel();
+    }).catch(function(e){
+      saving=false;
+      showError(storeMessage(e));
+    });
+  }
+
+  /* ARCHIVE PATIENT */
+
+  function archivePatient(p){
+    if(!canArchive()||!p||p.archived) return;
+
+    if(!confirm('Archive '+p.name+'? The patient record will be retained but removed from the active patient list.'))
+      return;
+
+    db.doc('patients/'+p.id).update({
+      archived:true,
+      archivedAt:new Date().toISOString(),
+      archivedBy:currentUser.uid
+    }).then(function(){
+      selectedId=null;
+      view='home';
+      renderList();
+      renderPanel();
+    }).catch(function(e){
+      alert(storeMessage(e));
+    });
+  }
+
+  /* RESTORE PATIENT */
+
+  function restorePatient(p){
+    if(!canArchive()||!p||!p.archived) return;
+
+    if(!confirm('Restore '+p.name+' to the active patient list?')) return;
+
+    db.doc('patients/'+p.id).update({
+      archived:false,
+      restoredAt:new Date().toISOString(),
+      restoredBy:currentUser.uid
+    }).then(function(){
+      showArchived=false;
+      selectedId=p.id;
+      view='detail';
+      renderList();
+      renderPanel();
+    }).catch(function(e){
+      alert(storeMessage(e));
     });
   }
 
   function cancelForm(){
-    formError = ''; dupWarn = false;
-    view = selected() ? 'detail' : 'home';
-    renderList(); renderPanel();
+    formError='';
+    dupWarn=false;
+    editingVisit=null;
+    view=selected()?'detail':'home';
+    renderList();
+    renderPanel();
   }
 
   function openPatient(id){
-    selectedId = id; view = 'detail'; formError = '';
-    renderList(); renderPanel(); focusPanel();
-  }
-  function focusPanel(){
-    var el = $('panel');
-    var narrow = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
-    if (narrow || view !== 'detail') el.scrollIntoView({ block: 'start' });
-    var first = el.querySelector('input,select,textarea');
-    if (first && (view === 'newPatient' || view === 'newVisit')) first.focus({ preventScroll: true });
-  }
-
-  /* ---------- wiring ---------- */
-  $('today').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  $('q').addEventListener('input', function(e){
-    query = e.target.value;
+    selectedId=id;
+    view='detail';
+    formError='';
     renderList();
-  });
-  $('newPatientBtn').addEventListener('click', function(){
-    if (status !== 'ready') return;
-    view = 'newPatient'; formError = ''; dupWarn = false;
-    renderList(); renderPanel(); focusPanel();
-  });
-
-  renderStatus(); renderList(); renderPanel();
-
-  // Firebase is configured below. Authentication is required before the app
-  // attempts to read the patient collection.
-  var firebaseConfig = {
-    apiKey: 'AIzaSyBpAkxxDzBClwjZM91jEFKZu7SUh-1UWvA',
-    authDomain: 'moonzwe-rural-health-center.firebaseapp.com',
-    projectId: 'moonzwe-rural-health-center',
-    storageBucket: 'moonzwe-rural-health-center.firebasestorage.app',
-    messagingSenderId: '192727336741',
-    appId: '1:192727336741:web:206c642505e70b0ed87ccc',
-    measurementId: 'G-4622Q41CNW'
-  };
-  firebase.initializeApp(firebaseConfig);
-  var auth = firebase.auth();
-  db = firebase.firestore();
-  var loginBox = document.createElement('section');
-  loginBox.style.cssText = 'max-width:440px;margin:24px auto;padding:22px;border:1px solid #D5E3E0;border-radius:14px;background:#fff;color:#12302E;font:15px system-ui;box-shadow:0 8px 30px #12302e12';
-  loginBox.innerHTML = '<h2 style="margin:0 0 8px">Staff sign in</h2><p style="margin:0 0 16px;color:#4A6361">Use your authorised Moonzwe staff email and password.</p><label style="display:block;margin:10px 0 5px">Email</label><input id="mrhc-email" type="email" autocomplete="username" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #A9C2BE;border-radius:8px"><label style="display:block;margin:12px 0 5px">Password</label><input id="mrhc-password" type="password" autocomplete="current-password" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #A9C2BE;border-radius:8px"><button id="mrhc-login" type="button" style="margin-top:16px;padding:12px 18px;background:#17615C;color:white;border:0;border-radius:8px;font-weight:700">Sign in</button><p id="mrhc-login-message" role="alert" style="color:#A3261B"></p>';
-  document.querySelector('main').before(loginBox);
-  function setSignedIn(on){
-    loginBox.hidden = on;
-    document.querySelector('main').hidden = !on;
-    document.querySelector('.foot').hidden = !on;
+    renderPanel();
+    focusPanel();
   }
-  setSignedIn(false);
-    document.getElementById('mrhc-login').addEventListener('click', function(){
 
-    var email = document.getElementById('mrhc-email').value.trim();
-    var password = document.getElementById('mrhc-password').value;
-    var msg = document.getElementById('mrhc-login-message');
+  function focusPanel(){
+    var el=$('panel');
+    var narrow=window.matchMedia&&window.matchMedia('(max-width:760px)').matches;
+    if(narrow||view!=='detail') el.scrollIntoView({block:'start'});
+    var first=el.querySelector('input,select,textarea');
+    if(first&&(view==='newPatient'||view==='newVisit'||
+      view==='editPatient'||view==='editVisit')){
+      first.focus({preventScroll:true});
+    }
+  }
 
-    msg.textContent = '';
+  /* FIREBASE CONFIGURATION */
 
-    if (!email || !password) {
-      msg.textContent = 'Enter your email and password.';
+  var firebaseConfig={
+    apiKey:'AIzaSyBpAkxxDzBClwjZM91jEFKZu7SUh-1UWvA',
+    authDomain:'moonzwe-rural-health-center.firebaseapp.com',
+    projectId:'moonzwe-rural-health-center',
+    storageBucket:'moonzwe-rural-health-center.firebasestorage.app',
+    messagingSenderId:'192727336741',
+    appId:'1:192727336741:web:206c642505e70b0ed87ccc',
+    measurementId:'G-4622Q41CNW'
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  auth=firebase.auth();
+  db=firebase.firestore();
+
+  /* LOGIN SCREEN */
+
+  var loginBox=document.createElement('section');
+  loginBox.style.cssText=
+    'max-width:440px;margin:24px auto;padding:22px;border:1px solid #D5E3E0;border-radius:14px;background:#fff;color:#12302E;font:15px system-ui;box-shadow:0 8px 30px #12302e12';
+
+  loginBox.innerHTML=
+    '<h2 style="margin:0 0 8px">Staff sign in</h2>'+
+    '<p style="margin:0 0 16px;color:#4A6361">Use your authorised Moonzwe staff email and password.</p>'+
+    '<label style="display:block;margin:10px 0 5px">Email</label>'+
+    '<input id="mrhc-email" type="email" autocomplete="username" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #A9C2BE;border-radius:8px">'+
+    '<label style="display:block;margin:12px 0 5px">Password</label>'+
+    '<input id="mrhc-password" type="password" autocomplete="current-password" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #A9C2BE;border-radius:8px">'+
+    '<button id="mrhc-login" type="button" style="margin-top:16px;padding:12px 18px;background:#17615C;color:white;border:0;border-radius:8px;font-weight:700">Sign in</button>'+
+    '<button id="mrhc-forgot" type="button" style="margin:16px 0 0 10px;padding:10px;border:0;background:transparent;color:#17615C">Forgot password?</button>'+
+    '<p id="mrhc-login-message" role="alert" style="color:#A3261B"></p>';
+
+  document.querySelector('main').before(loginBox);
+
+  $('mrhc-login').addEventListener('click',function(){
+    var email=$('mrhc-email').value.trim();
+    var password=$('mrhc-password').value;
+    var msg=$('mrhc-login-message');
+    msg.textContent='';
+
+    if(!email||!password){
+      msg.textContent='Enter your email and password.';
       return;
     }
 
-    auth.signInWithEmailAndPassword(email, password)
-      .then(function(cred){
-
-        var user = cred.user;
-
-        if (!user.emailVerified) {
-
-          return user.sendEmailVerification().then(function(){
-
-            return auth.signOut().then(function(){
-
-              throw new Error(
-                'Verification email sent. Check your inbox and spam folder.'
-              );
-
-            });
-
+    auth.signInWithEmailAndPassword(email,password).then(function(cred){
+      if(!cred.user.emailVerified){
+        return cred.user.sendEmailVerification().then(function(){
+          return auth.signOut().then(function(){
+            throw new Error('Verification email sent. Check your inbox and spam folder.');
           });
-
-        }
-
-      })
-      .catch(function(e){
-
-        msg.textContent = e.message || 'Sign-in failed.';
-
-      });
-
+        });
+      }
+    }).catch(function(e){
+      msg.textContent=e.message||'Sign-in failed.';
+    });
   });
 
+  $('mrhc-forgot').addEventListener('click',function(){
+    var email=$('mrhc-email').value.trim();
+    var msg=$('mrhc-login-message');
 
-  // Monitor authentication independently of the login button
+    if(!email){
+      msg.textContent='Enter your email address first.';
+      return;
+    }
+
+    auth.sendPasswordResetEmail(email).then(function(){
+      msg.style.color='#1E7A4B';
+      msg.textContent='Password reset email sent. Check your inbox.';
+    }).catch(function(e){
+      msg.style.color='#A3261B';
+      msg.textContent=e.message||'Could not send password reset email.';
+    });
+  });
+
+  $('today').textContent=new Date().toLocaleDateString('en-GB',{
+    weekday:'long',day:'numeric',month:'long',year:'numeric'
+  });
+
+  $('q').addEventListener('input',function(e){
+    query=e.target.value;
+    renderList();
+  });
+
+  $('newPatientBtn').addEventListener('click',function(){
+    if(status!=='ready'||!canEditPatient()) return;
+    view='newPatient';
+    formError='';
+    dupWarn=false;
+    renderList();
+    renderPanel();
+    focusPanel();
+  });
+
+  /* INITIAL RENDER */
+
+  renderStatus();
+  renderList();
+  renderPanel();
+  setSignedIn(false);
+
+  /* AUTHENTICATION AND STAFF ROLE CHECK */
 
   auth.onAuthStateChanged(function(user){
 
-    if (!user || !user.emailVerified) {
-
-      setSignedIn(false);
-
-      status = 'unavailable';
-
-      renderStatus();
-      renderList();
-
-      return;
-
+    if(patientListener){
+      patientListener();
+      patientListener=null;
     }
 
-    setSignedIn(true);
+    if(!user||!user.emailVerified){
+      signOutCleanup();
+      return;
+    }
 
-    status = 'loading';
-
+    currentUser=user;
+    status='loading';
     renderStatus();
     renderList();
 
-    db.collection('patients').onSnapshot(function(snap){
+    /* Staff document ID must equal Firebase Authentication UID. */
 
-      patients = snap.docs.map(function(doc){
+    db.collection('staff').doc(user.uid).get().then(function(doc){
 
-        var o = doc.data() || {};
-
-        o.id = doc.id;
-
-        return o;
-
-      });
-
-      status = 'ready';
-
-      renderStatus();
-      renderList();
-
-      if (view === 'home' || view === 'detail') {
-        renderPanel();
+      if(!doc.exists){
+        auth.signOut();
+        throw new Error('No staff profile was found for this account. Contact the system administrator.');
       }
 
-    }, function(e){
+      var data=doc.data()||{};
 
-      status = 'error';
+      if(data.active!==true){
+        auth.signOut();
+        throw new Error('Your staff account is inactive. Contact the system administrator.');
+      }
 
-      alert(
-        'FIRESTORE ERROR: ' +
-        (e.code || 'No error code') +
-        ' - ' +
-        (e.message || 'No message')
-      );
+      if(!data.role){
+        auth.signOut();
+        throw new Error('Your staff role has not been assigned.');
+      }
 
-      renderStatus();
-      renderList();
+      staff=data;
+      setSignedIn(true);
 
+      patientListener=db.collection('patients').onSnapshot(function(snap){
+
+        patients=snap.docs.map(function(d){
+          var o=d.data()||{};
+          o.id=d.id;
+          return o;
+        });
+
+        status='ready';
+        renderStatus();
+        renderList();
+
+        if(view==='home'||view==='detail'){
+          renderPanel();
+        }
+
+      },function(e){
+        status='error';
+        renderStatus();
+        renderList();
+        alert('FIRESTORE ERROR: '+(e.code||'Unknown')+' - '+(e.message||'No message'));
+      });
+
+    }).catch(function(e){
+      console.error(e);
+      $('mrhc-login-message').textContent=e.message||'Unable to verify staff permissions.';
+      signOutCleanup();
     });
 
   });
 
 })();
-</script>
-
-</body></html>
