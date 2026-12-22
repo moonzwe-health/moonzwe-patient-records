@@ -598,47 +598,113 @@ button,input,select,textarea{font:inherit;color:inherit}
     document.querySelector('.foot').hidden = !on;
   }
   setSignedIn(false);
-  document.getElementById('mrhc-login').addEventListener('click', function(){
+    document.getElementById('mrhc-login').addEventListener('click', function(){
+
     var email = document.getElementById('mrhc-email').value.trim();
     var password = document.getElementById('mrhc-password').value;
     var msg = document.getElementById('mrhc-login-message');
-    msg.textContent = '';
-    if (!email || !password) { msg.textContent = 'Enter your email and password.'; return; }
-    auth.signInWithEmailAndPassword(email, password).then(function(cred){
-  var user = cred.user;
 
-  if (!user.emailVerified) {
-    return user.sendEmailVerification().then(function(){
-      return auth.signOut().then(function(){
-        throw new Error(
-          'Verification email sent. Check your inbox and spam folder.'
-        );
+    msg.textContent = '';
+
+    if (!email || !password) {
+      msg.textContent = 'Enter your email and password.';
+      return;
+    }
+
+    auth.signInWithEmailAndPassword(email, password)
+      .then(function(cred){
+
+        var user = cred.user;
+
+        if (!user.emailVerified) {
+
+          return user.sendEmailVerification().then(function(){
+
+            return auth.signOut().then(function(){
+
+              throw new Error(
+                'Verification email sent. Check your inbox and spam folder.'
+              );
+
+            });
+
+          });
+
+        }
+
+      })
+      .catch(function(e){
+
+        msg.textContent = e.message || 'Sign-in failed.';
+
       });
-    });
-  }
-}).catch(function(e){
-  msg.textContent = e.message || 'Sign-in failed.';
-});
+
+  });
+
+
+  // Monitor authentication independently of the login button
+
   auth.onAuthStateChanged(function(user){
+
     if (!user || !user.emailVerified) {
-  setSignedIn(false);
-  status = 'unavailable';
-  renderStatus();
-  renderList();
-  return;
-}
-    setSignedIn(true); status = 'loading'; renderStatus(); renderList();
-    db.collection('patients').onSnapshot(function(snap){
-      patients = snap.docs.map(function(doc){ var o = doc.data() || {}; o.id = doc.id; return o; });
-      status = 'ready'; renderStatus(); renderList();
-      if (view === 'home' || view === 'detail') renderPanel();
-    }, function(e){
-    status = 'error';
-    alert('FIRESTORE ERROR: ' + (e.code || 'No error code') + ' - ' + (e.message || 'No message'));
+
+      setSignedIn(false);
+
+      status = 'unavailable';
+
+      renderStatus();
+      renderList();
+
+      return;
+
+    }
+
+    setSignedIn(true);
+
+    status = 'loading';
+
     renderStatus();
     renderList();
-});
+
+    db.collection('patients').onSnapshot(function(snap){
+
+      patients = snap.docs.map(function(doc){
+
+        var o = doc.data() || {};
+
+        o.id = doc.id;
+
+        return o;
+
+      });
+
+      status = 'ready';
+
+      renderStatus();
+      renderList();
+
+      if (view === 'home' || view === 'detail') {
+        renderPanel();
+      }
+
+    }, function(e){
+
+      status = 'error';
+
+      alert(
+        'FIRESTORE ERROR: ' +
+        (e.code || 'No error code') +
+        ' - ' +
+        (e.message || 'No message')
+      );
+
+      renderStatus();
+      renderList();
+
+    });
+
   });
+
 })();
 </script>
 
