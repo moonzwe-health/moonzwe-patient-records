@@ -634,7 +634,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       if (view === 'home' || view === 'detail') renderPanel();
     }, function(e){
     status = 'error';
-    showError('Firestore error: ' + (e.message || 'Unable to load records'));
+    alert('FIRESTORE ERROR: ' + (e.code || 'No error code') + ' - ' + (e.message || 'No message'));
     renderStatus();
     renderList();
 });
