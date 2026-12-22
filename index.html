@@ -604,10 +604,21 @@ button,input,select,textarea{font:inherit;color:inherit}
     var msg = document.getElementById('mrhc-login-message');
     msg.textContent = '';
     if (!email || !password) { msg.textContent = 'Enter your email and password.'; return; }
-    auth.signInWithEmailAndPassword(email, password).then(function(){
-      if (!auth.currentUser.emailVerified) { return auth.signOut().then(function(){ throw new Error('Verify your email address before signing in.'); }); }
-    }).catch(function(e){ msg.textContent = e.message || 'Sign-in failed.'; });
-  });
+    auth.signInWithEmailAndPassword(email, password).then(function(cred){
+  var user = cred.user;
+
+  if (!user.emailVerified) {
+    return user.sendEmailVerification().then(function(){
+      return auth.signOut().then(function(){
+        throw new Error(
+          'Verification email sent. Check your inbox and spam folder.'
+        );
+      });
+    });
+  }
+}).catch(function(e){
+  msg.textContent = e.message || 'Sign-in failed.';
+});
   auth.onAuthStateChanged(function(user){
     if (!user || !user.emailVerified) {
   setSignedIn(false);
